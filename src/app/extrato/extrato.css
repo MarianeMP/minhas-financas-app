@@ -1,0 +1,39 @@
+table {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+th,td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 200;
+}
+
+.valor{
+    text-align: center;
+    font-weight: bolder;
+  
+}
+
+.valor.neutro{
+   color: #64748b;
+}
+
+.valor.negativo{
+  color: #dc2626;
+}
+
+.valor.positivo {
+    color: #16a34a
+}
+
+tbody tr:hover {
+  background-color: #e2e8f0; 
+}
+

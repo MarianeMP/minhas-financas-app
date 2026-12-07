@@ -1,2 +1,4 @@
 <app-header></app-header>
-<app-lancamentos></app-lancamentos>
+<app-saldo [lancamentos] = "listaLancamentos()"></app-saldo>
+<app-lancamentos (enviar)="receberLancamento($event)"></app-lancamentos>
+<app-extrato [lancamentos] = "listaLancamentos()"></app-extrato>

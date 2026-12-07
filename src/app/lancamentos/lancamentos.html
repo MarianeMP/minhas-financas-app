@@ -1,17 +1,34 @@
 <div class="container">
-    <div>
-        <label for="DescLancamento">Descrição: </label>
-        <input name="DescLancamento" type="text" placeholder="Ex.: Aluguel">
-    </div> 
-    <div>
-        <label name="valor">Valor:</label>
-        <input name="valor" placeholder="R$ 0,00">
-        
-        <input type="radio" id="opEntrada" name="tipoLancamento" value="entrada" />
-            <label for="op1">Entrada</label>
-            <input type="radio" id="opSaida" name="tipoLancamento" value="saida" />
-            <label for="op2">Saída</label>
-        
-    </div>
-        <button type="submit" id="btnCadastrar">Cadastrar</button>
+  <div>
+    <label for="descLancamento">Descrição: </label>
+    <input
+      name="descLancamento"
+      [(ngModel)]="lancamento.descricao"
+      type="text"
+      placeholder="Ex.: Aluguel"
+    />
+  </div>
+  <div>
+    
+    <label name="valor">Valor:</label>
+    <input name="valor" type="number" min="0" placeholder="R$ 0,00" [(ngModel)]="lancamento.valor"  />
+
+    <input
+      type="radio"
+      id="opEntrada"
+      name="tipoLancamento"
+      [(ngModel)]="lancamento.tipo"
+      value="entrada"
+    />
+    <label for="opEntrada">Entrada</label>
+    <input
+      type="radio"
+      id="opSaida"
+      name="tipoLancamento"
+      [(ngModel)]="lancamento.tipo"
+      value="saida"
+    />
+    <label for="opSaida">Saída</label>
+  </div>
+  <button type="submit" id="btnCadastrar" (click)="cadastrar()">Cadastrar</button>
 </div>

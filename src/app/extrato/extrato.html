@@ -1,0 +1,26 @@
+@if (lancamentos().length > 0) {
+  <h3>Extrato</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Descrição</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of lancamentos(); track $index) {
+        <tr>
+        <td>{{ item.descricao }}</td>
+       <td class="valor" 
+       [class.positivo]="item.tipo === 'entrada'" 
+    [class.negativo]="item.tipo === 'saida'"
+    [class.neutro]="(item.valor ?? 0) === 0">
+  {{ item.valor | currency:'BRL' }}
+    </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Nenhum lançamento registrado!</p>
+}
